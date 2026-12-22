@@ -1,0 +1,45 @@
+name: Pruebas de API
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+# Permiso mínimo: el workflow solo puede leer el código
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Las acciones se fijan por commit para que nadie pueda cambiar su código sin que se note
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      - name: Instalar dependencias
+        run: npm ci --ignore-scripts
+
+      - name: Revisar vulnerabilidades críticas
+        run: npm audit --audit-level=critical
+
+      - name: Pruebas funcionales
+        run: npm run test:api
+
+      - name: Pruebas con datos
+        if: ${{ !cancelled() }}
+        run: npm run test:datos
+
+      - name: Guardar reportes HTML
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: reportes-html
+          path: reports/
+          retention-days: 14
