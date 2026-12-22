@@ -15,7 +15,7 @@
           "    pm.expect(pm.response.responseTime).to.be.below(Number(pm.environment.get(\"maxMs\")));",
           "});",
           "",
-          "if (pm.response.code !== 301) {",
+          "if (pm.request.method === \"GET\" && pm.response.code !== 301) {",
           "    pm.test(\"El contenido es JSON\", () => {",
           "        pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
           "    });",
@@ -641,6 +641,322 @@
               ]
             },
             "description": "La cabecera HSTS indica al navegador que use siempre HTTPS."
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Métodos HTTP",
+      "description": "GET se prueba en el resto de carpetas. Aquí están los demás métodos.",
+      "item": [
+        {
+          "name": "HEAD - Solo cabeceras",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Devuelve 200\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Envía las cabeceras de un JSON, pero sin cuerpo\", () => {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "    pm.expect(pm.response.text()).to.be.empty;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "HEAD",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pokemon/pikachu",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pokemon",
+                "pikachu"
+              ]
+            },
+            "description": "Igual que GET, pero sin cuerpo."
+          }
+        },
+        {
+          "name": "OPTIONS - Métodos permitidos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Devuelve 204\", () => {",
+                  "    pm.response.to.have.status(204);",
+                  "});",
+                  "",
+                  "pm.test(\"Solo permite métodos de lectura\", () => {",
+                  "    const permitidos = pm.response.headers.get(\"Access-Control-Allow-Methods\").split(\",\").map(m => m.trim());",
+                  "    pm.expect(permitidos).to.have.members([\"GET\", \"HEAD\"]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "OPTIONS",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pokemon/pikachu",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pokemon",
+                "pikachu"
+              ]
+            },
+            "description": "La API declara qué métodos acepta."
+          }
+        },
+        {
+          "name": "POST - Crear",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Hoy responde 403. También se acepta 405, que es el código estándar para un método no permitido",
+                  "pm.test(\"La API rechaza POST\", () => {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([403, 405]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pokemon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pokemon"
+              ]
+            },
+            "description": "PokéAPI es de solo lectura, así que debe rechazarlo.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"prueba\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PUT - Reemplazar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Hoy responde 403. También se acepta 405, que es el código estándar para un método no permitido",
+                  "pm.test(\"La API rechaza PUT\", () => {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([403, 405]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pokemon/pikachu",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pokemon",
+                "pikachu"
+              ]
+            },
+            "description": "PokéAPI es de solo lectura, así que debe rechazarlo.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"prueba\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PATCH - Modificar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Hoy responde 403. También se acepta 405, que es el código estándar para un método no permitido",
+                  "pm.test(\"La API rechaza PATCH\", () => {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([403, 405]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pokemon/pikachu",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pokemon",
+                "pikachu"
+              ]
+            },
+            "description": "PokéAPI es de solo lectura, así que debe rechazarlo.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"prueba\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "DELETE - Borrar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Hoy responde 403. También se acepta 405, que es el código estándar para un método no permitido",
+                  "pm.test(\"La API rechaza DELETE\", () => {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([403, 405]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pokemon/pikachu",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pokemon",
+                "pikachu"
+              ]
+            },
+            "description": "PokéAPI es de solo lectura, así que debe rechazarlo."
+          }
+        },
+        {
+          "name": "TRACE - Diagnóstico",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Hoy responde 405, el código estándar para un método no permitido. También se acepta 403",
+                  "pm.test(\"La API rechaza TRACE\", () => {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([403, 405]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "TRACE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pokemon/pikachu",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pokemon",
+                "pikachu"
+              ]
+            },
+            "description": "Debe estar desactivado, porque puede exponer cabeceras privadas."
+          }
+        },
+        {
+          "name": "GET - Nada ha cambiado",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Devuelve 200\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Pikachu sigue igual\", () => {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.id).to.eql(25);",
+                  "    pm.expect(body.name).to.eql(\"pikachu\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pokemon/pikachu",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pokemon",
+                "pikachu"
+              ]
+            },
+            "description": "Después de los intentos anteriores, la API sigue devolviendo los mismos datos. La respuesta puede venir de la caché."
           }
         }
       ]
