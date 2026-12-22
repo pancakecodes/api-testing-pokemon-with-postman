@@ -1,0 +1,8 @@
+{
+  "name": "PokéAPI",
+  "values": [
+    { "key": "baseUrl", "value": "https://pokeapi.co/api/v2", "type": "default", "enabled": true },
+    { "key": "maxMs", "value": "5000", "type": "default", "enabled": true }
+  ],
+  "_postman_variable_scope": "environment"
+}

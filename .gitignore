@@ -1,0 +1,9 @@
+node_modules/
+reports/
+
+# Archivos con posibles secretos: nunca se suben
+.env
+.env.*
+*.local.json
+*.pem
+*.key
