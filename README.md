@@ -12,9 +12,10 @@ Pruebas de [PokéAPI](https://pokeapi.co), una API pública de Pokémon, hechas 
 | Flujo encadenado | Pokémon → tipo → habilidad → especie → evolución | Cada petición usa datos de otra anterior, como haría una aplicación real |
 | Errores | Cinco recursos que no existen devuelven 404 | Una API debe fallar de forma clara, no solo funcionar cuando todo va bien |
 | Seguridad | HTTP redirige a HTTPS y se envía la cabecera HSTS | Protege los datos en tránsito |
+| Métodos HTTP | GET, HEAD y OPTIONS funcionan; POST, PUT, PATCH, DELETE y TRACE se rechazan | La API es de solo lectura y nadie debe poder modificar sus datos |
 | Con datos | Seis Pokémon leídos de un CSV | Se añaden casos nuevos sin escribir código |
 
-Todas las peticiones comprueban además el tiempo de respuesta y, salvo la redirección, que el contenido sea JSON.
+Todas las peticiones comprueban además el tiempo de respuesta. Las `GET`, salvo la redirección, comprueban también que el contenido sea JSON.
 
 ## Ejecutarlo
 
@@ -67,4 +68,5 @@ SECURITY.md                       Medidas de seguridad
 
 - **El tiempo máximo es de 5 segundos.** La API es pública y su velocidad varía. Un límite más estricto daría fallos que no son errores reales. Se cambia con `maxMs` en el entorno.
 - **Se validan datos estables.** Se comprueba el id o el tipo de Pikachu, pero no el total de Pokémon, porque crece con cada juego nuevo.
+- **Los métodos de escritura se prueban como rechazo.** PokéAPI no permite crear, modificar ni borrar. Hoy responde 403, y la prueba acepta también 405, el código estándar para un método no permitido.
 - **Un límite no numérico devuelve 200, no un error.** Es el comportamiento observado en la API, y la prueba avisa si cambia.

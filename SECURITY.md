@@ -18,7 +18,7 @@ El resto de dependencias señaladas se corrigió con `overrides` en `package.jso
 
 ## Uso responsable de PokéAPI
 
-Las pruebas solo hacen peticiones `GET`, son pocas y no buscan forzar ni saturar el servicio. No uses este proyecto para pruebas de carga ni de ataque contra PokéAPI.
+Las pruebas hacen pocas peticiones y no buscan forzar ni saturar el servicio. Las de escritura (`POST`, `PUT`, `PATCH` y `DELETE`) son una por método, con datos inofensivos, y solo comprueban que la API las rechaza. No uses este proyecto para pruebas de carga ni de ataque contra PokéAPI.
 
 ## Avisar de un problema
 
