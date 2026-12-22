@@ -2,11 +2,12 @@
   "name": "api-testing-pokemon-with-postman",
   "version": "1.0.0",
   "private": true,
-  "description": "Pruebas automatizadas de PokéAPI con Postman y Newman",
+  "description": "Pruebas automatizadas de PokéAPI y Restful-Booker con Postman y Newman",
   "scripts": {
-    "test": "npm run test:api && npm run test:datos",
+    "test": "npm run test:api && npm run test:datos && npm run test:reservas",
     "test:api": "newman run postman/pokeapi.collection.json -e postman/pokeapi.environment.json --timeout-request 10000 -r cli,htmlextra --reporter-htmlextra-export reports/api.html",
-    "test:datos": "newman run postman/pokeapi-datos.collection.json -e postman/pokeapi.environment.json -d postman/data/pokemon.csv --timeout-request 10000 -r cli,htmlextra --reporter-htmlextra-export reports/datos.html"
+    "test:datos": "newman run postman/pokeapi-datos.collection.json -e postman/pokeapi.environment.json -d postman/data/pokemon.csv --timeout-request 10000 -r cli,htmlextra --reporter-htmlextra-export reports/datos.html",
+    "test:reservas": "newman run postman/restful-booker.collection.json -e postman/restful-booker.environment.json --timeout-request 30000 -r cli,htmlextra --reporter-htmlextra-export reports/reservas.html --reporter-htmlextra-skipHeaders Cookie --reporter-htmlextra-hideRequestBody \"Obtener token\" --reporter-htmlextra-hideResponseBody \"Obtener token\""
   },
   "engines": {
     "node": ">=20"

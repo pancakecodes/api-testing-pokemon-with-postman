@@ -29,12 +29,16 @@ jobs:
       - name: Revisar vulnerabilidades críticas
         run: npm audit --audit-level=critical
 
-      - name: Pruebas funcionales
+      - name: PokéAPI - Pruebas funcionales
         run: npm run test:api
 
-      - name: Pruebas con datos
+      - name: PokéAPI - Pruebas con datos
         if: ${{ !cancelled() }}
         run: npm run test:datos
+
+      - name: Restful-Booker - Todos los métodos
+        if: ${{ !cancelled() }}
+        run: npm run test:reservas
 
       - name: Guardar reportes HTML
         if: ${{ !cancelled() }}
